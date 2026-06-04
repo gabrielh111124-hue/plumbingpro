@@ -1,0 +1,587 @@
+
+<h2 class="sr-only">PlumbPro — full plumbing business tool with customer management, smart pricing with travel and profit, and AI assistant</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#185FA5;--blue-l:#E6F1FB;--blue-m:#378ADD;--blue-d:#0C447C;--teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#1D9E75;--amber-l:#FAEEDA;--amber-d:#633806;--nav:52px}
+.app{font-family:var(--font-sans);display:flex;flex-direction:column;min-height:640px}
+.topbar{display:flex;align-items:center;gap:10px;padding:0 18px;height:var(--nav);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);flex-shrink:0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--color-text-primary)}
+.logo-icon{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:15px}
+.nav-tabs{display:flex;gap:2px;margin-left:12px}
+.nt{padding:5px 12px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;color:var(--color-text-secondary);border:none;background:none;display:flex;align-items:center;gap:5px;transition:background .15s;font-family:var(--font-sans)}
+.nt:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nt.active{background:var(--blue-l);color:var(--blue);font-weight:500}
+.nbadge{background:var(--blue);color:#fff;border-radius:10px;font-size:10px;padding:1px 5px}
+.content{flex:1;padding:16px;background:var(--color-background-tertiary);overflow-y:auto}
+.page{display:none}.page.active{display:block}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.st{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.ml{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px}
+.mv{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.ms{font-size:11px;color:var(--color-text-tertiary);margin-top:1px}
+.bp{background:var(--blue);color:#fff;border:none;border-radius:var(--border-radius-md);padding:6px 13px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--font-sans);transition:opacity .15s}
+.bp:hover{opacity:.88}
+.bs{background:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 13px;font-size:13px;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans);transition:background .15s}
+.bs:hover{background:var(--color-background-secondary)}
+.ct{width:100%;border-collapse:collapse;font-size:13px}
+.ct th{text-align:left;padding:7px 9px;font-weight:500;font-size:11px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.ct td{padding:9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.ct tr:last-child td{border-bottom:none}
+.ct tr:hover td{background:var(--color-background-secondary)}
+.av{width:26px;height:26px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-size:11px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px}
+.pg{background:var(--teal-l);color:var(--teal)}
+.pa{background:var(--amber-l);color:var(--amber-d)}
+.pb{background:var(--blue-l);color:var(--blue)}
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:100;align-items:center;justify-content:center}
+.modal-wrap.open{display:flex}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:18px;width:440px;max-height:82vh;overflow-y:auto}
+.mt{font-size:14px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.cb{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:17px}
+.fg{margin-bottom:10px}
+.fl{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px;display:block}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sr{display:flex;gap:8px;margin-bottom:10px}
+
+/* Pricing tabs */
+.ptab-row{display:flex;gap:4px;margin-bottom:14px}
+.ptab{padding:6px 14px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .15s}
+.ptab:hover{background:var(--color-background-secondary)}
+.ptab.active{background:var(--blue-l);color:var(--blue);border-color:#85B7EB;font-weight:500}
+.pricing-pg{display:none}.pricing-pg.active{display:block}
+
+/* Catalogue */
+.pgrid{display:grid;grid-template-columns:180px 1fr;gap:12px}
+.cat-list{display:flex;flex-direction:column;gap:3px}
+.ci{padding:7px 10px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--color-text-secondary);transition:background .15s}
+.ci:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.ci.active{background:var(--blue-l);color:var(--blue);font-weight:500}
+.pr-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:13px}
+.pn{color:var(--color-text-primary);flex:1}
+.pd{color:var(--color-text-secondary);font-size:12px;margin-right:10px}
+.pa2{font-weight:500;color:var(--blue);min-width:65px;text-align:right}
+.ql{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.ql:last-child{border-bottom:none}
+.qt{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--blue-l);border-radius:var(--border-radius-md);font-weight:500;font-size:14px;color:var(--blue);margin-top:7px}
+
+/* Smart pricing */
+.sp-sec{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.sp-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.srow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.srow:last-child{margin-bottom:0}
+.slbl{font-size:13px;color:var(--color-text-secondary);min-width:175px;flex-shrink:0}
+.sval{font-size:13px;font-weight:500;color:var(--color-text-primary);min-width:55px;text-align:right}
+.inp-pre{display:flex;align-items:center;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden;height:34px}
+.inp-pre span{padding:0 7px;font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);height:100%;display:flex;align-items:center;white-space:nowrap}
+.inp-pre input{border:none;padding:0 8px;font-size:13px;width:100%;background:transparent;color:var(--color-text-primary);outline:none;font-family:var(--font-sans)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.svb{padding:7px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;background:none;color:var(--color-text-secondary);font-family:var(--font-sans);transition:all .15s;text-align:left}
+.svb:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.svb.active{background:var(--blue-l);color:var(--blue-d);border-color:#85B7EB;font-weight:500}
+.svb-tag{display:block;font-size:10px;margin-top:2px;color:var(--color-text-tertiary)}
+.svb.active .svb-tag{color:#185FA5}
+.bc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 11px}
+.bc-l{font-size:11px;color:var(--color-text-tertiary);margin-bottom:2px}
+.bc-v{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.bc-s{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.total-box{background:var(--blue-l);border-radius:var(--border-radius-lg);padding:14px;display:flex;align-items:center;justify-content:space-between}
+.mbar-wrap{height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;margin-top:5px}
+.mbar{height:100%;border-radius:4px;transition:width .2s}
+.qout{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:11px;font-size:12px;color:var(--color-text-secondary);line-height:1.75;white-space:pre-wrap;margin-top:9px;display:none;font-family:var(--font-mono)}
+
+/* AI */
+.chat-wrap{display:flex;flex-direction:column;height:480px}
+.chat-msgs{flex:1;overflow-y:auto;padding:4px 0;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:80%;display:flex;flex-direction:column;gap:2px}
+.msg.user{align-self:flex-end}
+.msg.ai{align-self:flex-start}
+.mb{padding:8px 12px;border-radius:var(--border-radius-lg);font-size:13px;line-height:1.5}
+.msg.user .mb{background:var(--blue);color:#fff}
+.msg.ai .mb{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.mm{font-size:11px;color:var(--color-text-tertiary);padding:0 3px}
+.msg.user .mm{text-align:right}
+.cir{display:flex;gap:7px;margin-top:10px;align-items:flex-end}
+.cir textarea{flex:1;resize:none;font-size:13px;font-family:var(--font-sans);min-height:38px;max-height:90px;padding:7px 11px}
+.qps{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.qp{padding:4px 9px;border-radius:16px;font-size:12px;border:0.5px solid var(--color-border-secondary);background:none;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-sans);transition:background .15s}
+.qp:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.dot{width:5px;height:5px;background:var(--color-text-tertiary);border-radius:50%;animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+</style>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-tool" aria-hidden="true"></i></div>
+      PlumbPro
+    </div>
+    <nav class="nav-tabs">
+      <button class="nt active" onclick="showPage('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="nt" onclick="showPage('customers',this)"><i class="ti ti-users" aria-hidden="true"></i> Customers <span class="nbadge" id="cust-badge">0</span></button>
+      <button class="nt" onclick="showPage('pricing',this)"><i class="ti ti-receipt" aria-hidden="true"></i> Pricing</button>
+      <button class="nt" onclick="showPage('ai',this)"><i class="ti ti-robot" aria-hidden="true"></i> AI Assistant</button>
+    </nav>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="sh"><span class="st">Overview</span><span style="font-size:12px;color:var(--color-text-tertiary)" id="dash-date"></span></div>
+      <div class="g3" style="margin-bottom:12px">
+        <div class="metric"><div class="ml">Total customers</div><div class="mv" id="d-cust">0</div><div class="ms">Active accounts</div></div>
+        <div class="metric"><div class="ml">Active jobs</div><div class="mv" id="d-jobs">0</div><div class="ms">In progress</div></div>
+        <div class="metric"><div class="ml">Month revenue</div><div class="mv" id="d-rev">$0</div><div class="ms">Estimated</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Recent customers</div>
+          <div id="dash-recent" style="font-size:13px;color:var(--color-text-secondary)">No customers yet.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Quick actions</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <button class="bp" onclick="showPage('customers',document.querySelectorAll('.nt')[1]);openAddModal()"><i class="ti ti-user-plus" aria-hidden="true"></i> Add new customer</button>
+            <button class="bs" onclick="showPage('pricing',document.querySelectorAll('.nt')[2]);setTimeout(()=>switchPricingTab('smart'),50)"><i class="ti ti-calculator" aria-hidden="true"></i> Build a smart quote</button>
+            <button class="bs" onclick="showPage('ai',document.querySelectorAll('.nt')[3])"><i class="ti ti-robot" aria-hidden="true"></i> Ask AI assistant</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div id="page-customers" class="page">
+      <div class="sh"><span class="st">Customers</span><button class="bp" onclick="openAddModal()"><i class="ti ti-plus" aria-hidden="true"></i> Add customer</button></div>
+      <div class="card">
+        <div class="sr"><input type="text" id="cust-search" placeholder="Search name, phone, suburb…" oninput="renderCustomers()" style="font-size:13px;flex:1" /></div>
+        <table class="ct"><thead><tr><th></th><th>Name</th><th>Phone</th><th>Address</th><th>Status</th><th>Last job</th><th></th></tr></thead><tbody id="cust-tbody"></tbody></table>
+        <div id="no-custs" style="padding:22px;text-align:center;font-size:13px;color:var(--color-text-secondary)">No customers yet. Add your first one!</div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div id="page-pricing" class="page">
+      <div class="sh"><span class="st">Pricing</span></div>
+      <div class="ptab-row">
+        <button class="ptab active" id="ptab-smart" onclick="switchPricingTab('smart')"><i class="ti ti-calculator" aria-hidden="true"></i> Smart quote</button>
+        <button class="ptab" id="ptab-catalogue" onclick="switchPricingTab('catalogue')"><i class="ti ti-list" aria-hidden="true"></i> Service catalogue</button>
+      </div>
+
+      <!-- SMART QUOTE -->
+      <div id="pricing-smart" class="pricing-pg active">
+        <div class="sp-sec">
+          <div class="sp-title"><i class="ti ti-tool" style="font-size:14px" aria-hidden="true"></i> Job details</div>
+          <div class="svc-grid" id="svc-grid"></div>
+          <div class="srow" style="margin-top:11px">
+            <span class="slbl">Job duration (hours)</span>
+            <input type="range" id="sp-hours" min="0.5" max="10" step="0.5" value="2" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-hours-out">2 hr</span>
+          </div>
+          <div class="srow">
+            <span class="slbl">Complexity</span>
+            <input type="range" id="sp-complexity" min="1" max="3" step="1" value="1" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-complexity-out">Standard</span>
+          </div>
+        </div>
+        <div class="sp-sec">
+          <div class="sp-title"><i class="ti ti-car" style="font-size:14px" aria-hidden="true"></i> Travel</div>
+          <div class="srow">
+            <span class="slbl">Distance to client (km one-way)</span>
+            <input type="range" id="sp-km" min="0" max="80" step="1" value="15" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-km-out">15 km</span>
+          </div>
+          <div class="srow">
+            <span class="slbl">Fuel price (¢/L)</span>
+            <input type="range" id="sp-fuel" min="140" max="230" step="1" value="195" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-fuel-out">195¢</span>
+          </div>
+          <div class="srow">
+            <span class="slbl">Vehicle (L/100 km)</span>
+            <input type="range" id="sp-cons" min="6" max="18" step="0.5" value="10" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-cons-out">10 L</span>
+          </div>
+        </div>
+        <div class="sp-sec">
+          <div class="sp-title"><i class="ti ti-bolt" style="font-size:14px" aria-hidden="true"></i> Costs</div>
+          <div class="g2" style="margin-bottom:10px">
+            <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Labour rate ($/hr)</div><div class="inp-pre"><span>$</span><input type="number" id="sp-labour" value="145" min="50" max="400" oninput="spCalc()"></div></div>
+            <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Materials ($)</div><div class="inp-pre"><span>$</span><input type="number" id="sp-mat" value="0" min="0" oninput="spCalc()"></div></div>
+            <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Tool wear / consumables ($)</div><div class="inp-pre"><span>$</span><input type="number" id="sp-wear" value="20" min="0" oninput="spCalc()"></div></div>
+            <div><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:3px">Parking / tolls ($)</div><div class="inp-pre"><span>$</span><input type="number" id="sp-park" value="0" min="0" oninput="spCalc()"></div></div>
+          </div>
+          <div class="srow">
+            <span class="slbl">Overheads / admin (% of labour)</span>
+            <input type="range" id="sp-overhead" min="5" max="35" step="1" value="15" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-overhead-out">15%</span>
+          </div>
+        </div>
+        <div class="sp-sec">
+          <div class="sp-title"><i class="ti ti-trending-up" style="font-size:14px" aria-hidden="true"></i> Profit & GST</div>
+          <div class="srow">
+            <span class="slbl">Desired profit margin</span>
+            <input type="range" id="sp-margin" min="5" max="60" step="1" value="25" oninput="spCalc()" style="flex:1">
+            <span class="sval" id="sp-margin-out">25%</span>
+          </div>
+          <div class="srow">
+            <span class="slbl">GST</span>
+            <select id="sp-gst" onchange="spCalc()" style="font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:5px 9px;background:var(--color-background-primary);color:var(--color-text-primary)">
+              <option value="1.1">Include GST (10%)</option>
+              <option value="1">Exclude GST</option>
+            </select>
+          </div>
+        </div>
+        <div class="sp-sec">
+          <div class="sp-title"><i class="ti ti-receipt" style="font-size:14px" aria-hidden="true"></i> Price breakdown</div>
+          <div class="g2" style="margin-bottom:11px" id="sp-breakdown"></div>
+          <div class="total-box">
+            <div>
+              <div style="font-size:14px;font-weight:500;color:#0C447C">Recommended quote price</div>
+              <div style="font-size:12px;color:#185FA5;margin-top:2px" id="sp-gst-note">inc. GST</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:26px;font-weight:500;color:#185FA5" id="sp-total">$0.00</div>
+              <div style="font-size:12px;color:#185FA5;margin-top:2px" id="sp-effrate">$0/hr effective</div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+              <span style="color:var(--color-text-secondary)">Profit margin</span>
+              <span style="font-weight:500;color:var(--color-text-primary)" id="sp-margin-lbl">0%</span>
+            </div>
+            <div class="mbar-wrap"><div class="mbar" id="sp-mbar" style="width:0%;background:#1D9E75"></div></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:11px">
+            <button class="bs" style="font-size:12px" onclick="toggleQout()"><i class="ti ti-file-text" style="font-size:13px;vertical-align:-1px" aria-hidden="true"></i> Quote text</button>
+            <button class="bp" style="font-size:12px" onclick="exportSmart()"><i class="ti ti-download" aria-hidden="true"></i> Export .txt</button>
+          </div>
+          <div class="qout" id="sp-qout"></div>
+        </div>
+      </div>
+
+      <!-- CATALOGUE -->
+      <div id="pricing-catalogue" class="pricing-pg">
+        <div class="pgrid">
+          <div class="card cat-list" id="cat-list"></div>
+          <div>
+            <div class="card" style="margin-bottom:10px">
+              <div style="font-size:13px;font-weight:500;margin-bottom:9px" id="active-cat-title">Select a category</div>
+              <div id="price-items" style="display:flex;flex-direction:column;gap:7px"><div style="font-size:13px;color:var(--color-text-secondary)">Choose a category on the left.</div></div>
+            </div>
+            <div class="card">
+              <div style="font-size:13px;font-weight:500;margin-bottom:9px">Quick quote builder</div>
+              <div id="quote-items"><div style="font-size:13px;color:var(--color-text-secondary);padding:6px 0">No items added yet.</div></div>
+              <div class="qt" id="quote-total" style="display:none"><span>Estimated total</span><span id="quote-total-val">$0.00</span></div>
+              <div style="display:flex;gap:8px;margin-top:9px">
+                <button class="bs" style="font-size:12px" onclick="clearQuote()">Clear</button>
+                <button class="bp" style="font-size:12px" onclick="exportCatQuote()"><i class="ti ti-file-text" aria-hidden="true"></i> Export quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div id="page-ai" class="page">
+      <div class="sh"><span class="st">AI Assistant</span><span style="font-size:11px;color:var(--color-text-tertiary)">Powered by Claude</span></div>
+      <div class="card chat-wrap">
+        <div class="qps">
+          <button class="qp" onclick="sendQuick('How do I fix a leaking tap?')">Leaking tap</button>
+          <button class="qp" onclick="sendQuick('What causes low water pressure?')">Low pressure</button>
+          <button class="qp" onclick="sendQuick('How do I clear a blocked drain?')">Blocked drain</button>
+          <button class="qp" onclick="sendQuick('Australian hot water system standards?')">HWS codes (AU)</button>
+          <button class="qp" onclick="sendQuick('How should I quote a bathroom renovation?')">Quoting a reno</button>
+        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="cir">
+          <textarea id="chat-input" placeholder="Ask anything about plumbing, codes, jobs…" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+          <button class="bp" onclick="sendChat()" aria-label="Send"><i class="ti ti-send" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Customer modal -->
+<div class="modal-wrap" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mt"><span id="modal-title-text">Add customer</span><button class="cb" onclick="closeModal()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">First name</label><input type="text" id="f-fname" placeholder="John"></div>
+      <div class="fg"><label class="fl">Last name</label><input type="text" id="f-lname" placeholder="Smith"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Phone</label><input type="text" id="f-phone" placeholder="04XX XXX XXX"></div>
+      <div class="fg"><label class="fl">Email</label><input type="text" id="f-email" placeholder="john@email.com"></div>
+    </div>
+    <div class="fg"><label class="fl">Address</label><input type="text" id="f-address" placeholder="12 Main St, Suburb"></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Status</label><select id="f-status"><option value="active">Active</option><option value="pending">Pending</option><option value="inactive">Inactive</option></select></div>
+      <div class="fg"><label class="fl">Last job type</label><input type="text" id="f-lastjob" placeholder="e.g. Blocked drain"></div>
+    </div>
+    <div class="fg"><label class="fl">Notes</label><textarea id="f-notes" rows="2" style="width:100%;font-family:var(--font-sans);font-size:13px"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="bs" onclick="closeModal()">Cancel</button>
+      <button class="bp" onclick="saveCustomer()"><i class="ti ti-check" aria-hidden="true"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let customers=[];
+try{customers=JSON.parse(localStorage.getItem('pp_customers')||'[]')}catch(e){}
+let editIdx=null;
+const quoteItems=[];
+
+const pricingData={
+  'General plumbing':[{name:'Call-out (standard)',duration:'30 min',price:120},{name:'Call-out (after hours)',duration:'30 min',price:200},{name:'Hourly labour',duration:'per hr',price:145},{name:'Apprentice labour',duration:'per hr',price:75}],
+  'Taps & fixtures':[{name:'Replace tap washer',duration:'30 min',price:95},{name:'Replace tap set (basin)',duration:'45 min',price:185},{name:'Replace tap set (kitchen)',duration:'1 hr',price:225},{name:'Install mixer tap',duration:'1 hr',price:250},{name:'Replace cistern internals',duration:'45 min',price:165},{name:'Install toilet suite',duration:'1.5 hr',price:395}],
+  'Drainage':[{name:'Clear blocked (hand)',duration:'30 min',price:145},{name:'Clear blocked (machine)',duration:'1 hr',price:280},{name:'CCTV inspection',duration:'1 hr',price:320},{name:'High pressure jet blast',duration:'1.5 hr',price:450},{name:'Replace drain section (per m)',duration:'varies',price:180}],
+  'Hot water':[{name:'Hot water service call',duration:'1 hr',price:165},{name:'Replace tempering valve',duration:'1 hr',price:275},{name:'Install electric HWS',duration:'3 hr',price:550},{name:'Install gas HWS',duration:'4 hr',price:720},{name:'Replace anode rod',duration:'1 hr',price:195}],
+  'Pipes & leaks':[{name:'Diagnose leak',duration:'30 min',price:110},{name:'Repair burst pipe (small)',duration:'1 hr',price:285},{name:'Repair burst pipe (large)',duration:'2 hr',price:490},{name:'Re-pipe bathroom (labour)',duration:'full day',price:980},{name:'Isolate water main',duration:'30 min',price:95}],
+  'Gas':[{name:'Gas leak detection',duration:'1 hr',price:195},{name:'Gas appliance connection',duration:'1 hr',price:265},{name:'Install gas bayonet point',duration:'1 hr',price:310},{name:'Pressure test gas system',duration:'1 hr',price:175}]
+};
+
+const services=[
+  {name:'General call-out',base:0,mat:0,wear:15},{name:'Tap / fixture',base:1,mat:60,wear:10},
+  {name:'Blocked drain',base:0,mat:0,wear:40},{name:'Hot water',base:1,mat:80,wear:20},
+  {name:'Pipe repair',base:0,mat:120,wear:30},{name:'Gas work',base:0.5,mat:30,wear:25},
+  {name:'Toilet',base:0.5,mat:70,wear:10},{name:'Bathroom reno',base:2,mat:400,wear:60}
+];
+let activeSvc=0;
+
+function saveData(){
+  try{localStorage.setItem('pp_customers',JSON.stringify(customers))}catch(e){}
+  updateDash();
+  document.getElementById('cust-badge').textContent=customers.length;
+}
+
+function showPage(id,tab){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(tab&&tab.classList)tab.classList.add('active');
+  if(id==='customers')renderCustomers();
+  if(id==='pricing'){renderCatList();renderQuote();}
+  if(id==='dashboard')updateDash();
+}
+
+function switchPricingTab(tab){
+  document.getElementById('ptab-smart').classList.toggle('active',tab==='smart');
+  document.getElementById('ptab-catalogue').classList.toggle('active',tab==='catalogue');
+  document.getElementById('pricing-smart').classList.toggle('active',tab==='smart');
+  document.getElementById('pricing-catalogue').classList.toggle('active',tab==='catalogue');
+  if(tab==='catalogue')renderCatList();
+}
+
+function initials(f,l){return((f||'?')[0]+(l||'?')[0]).toUpperCase()}
+
+function updateDash(){
+  document.getElementById('d-cust').textContent=customers.length;
+  const act=customers.filter(c=>c.status==='active').length;
+  document.getElementById('d-jobs').textContent=act;
+  document.getElementById('d-rev').textContent='$'+(act*320).toLocaleString();
+  document.getElementById('cust-badge').textContent=customers.length;
+  const r=document.getElementById('dash-recent');
+  if(!customers.length){r.innerHTML='<span style="color:var(--color-text-secondary)">No customers yet.</span>';return}
+  r.innerHTML=customers.slice(-4).reverse().map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div class="av">${initials(c.fname,c.lname)}</div><div><div style="font-size:13px">${c.fname} ${c.lname}</div><div style="font-size:11px;color:var(--color-text-secondary)">${c.address||'No address'}</div></div></div>`).join('');
+  document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+
+function renderCustomers(){
+  const q=(document.getElementById('cust-search')||{value:''}).value.toLowerCase();
+  const f=customers.filter(c=>(c.fname+' '+c.lname).toLowerCase().includes(q)||(c.phone||'').includes(q)||(c.address||'').toLowerCase().includes(q));
+  const tbody=document.getElementById('cust-tbody');
+  document.getElementById('no-custs').style.display=f.length?'none':'block';
+  tbody.innerHTML=f.map(c=>{
+    const i=customers.indexOf(c);
+    const sc=c.status==='active'?'pg':c.status==='inactive'?'pa':'pb';
+    return`<tr><td><div class="av">${initials(c.fname,c.lname)}</div></td><td><strong style="font-weight:500">${c.fname} ${c.lname}</strong>${c.notes?`<div style="font-size:11px;color:var(--color-text-secondary)">${c.notes.slice(0,38)}</div>`:''}</td><td>${c.phone||'—'}</td><td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.address||'—'}</td><td><span class="pill ${sc}">${c.status}</span></td><td>${c.lastjob||'—'}</td><td style="white-space:nowrap"><button class="bs" style="padding:3px 7px;font-size:11px" onclick="editCustomer(${i})"><i class="ti ti-edit" aria-hidden="true"></i></button><button class="bs" style="padding:3px 7px;font-size:11px;margin-left:3px;color:var(--color-text-danger)" onclick="deleteCustomer(${i})"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>`;
+  }).join('');
+}
+
+function openAddModal(){editIdx=null;document.getElementById('modal-title-text').textContent='Add customer';['fname','lname','phone','email','address','notes','lastjob'].forEach(f=>document.getElementById('f-'+f).value='');document.getElementById('f-status').value='active';document.getElementById('modal-overlay').classList.add('open')}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+function editCustomer(i){editIdx=i;const c=customers[i];document.getElementById('modal-title-text').textContent='Edit customer';document.getElementById('f-fname').value=c.fname||'';document.getElementById('f-lname').value=c.lname||'';document.getElementById('f-phone').value=c.phone||'';document.getElementById('f-email').value=c.email||'';document.getElementById('f-address').value=c.address||'';document.getElementById('f-status').value=c.status||'active';document.getElementById('f-lastjob').value=c.lastjob||'';document.getElementById('f-notes').value=c.notes||'';document.getElementById('modal-overlay').classList.add('open')}
+function deleteCustomer(i){if(confirm('Delete this customer?')){customers.splice(i,1);saveData();renderCustomers()}}
+function saveCustomer(){
+  const c={fname:document.getElementById('f-fname').value.trim(),lname:document.getElementById('f-lname').value.trim(),phone:document.getElementById('f-phone').value.trim(),email:document.getElementById('f-email').value.trim(),address:document.getElementById('f-address').value.trim(),status:document.getElementById('f-status').value,lastjob:document.getElementById('f-lastjob').value.trim(),notes:document.getElementById('f-notes').value.trim()};
+  if(!c.fname){alert('First name is required.');return}
+  if(editIdx!==null)customers[editIdx]=c;else customers.push(c);
+  saveData();closeModal();renderCustomers();
+}
+
+/* ---- SMART PRICING ---- */
+const sgrid=document.getElementById('svc-grid');
+services.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='svb'+(i===0?' active':'');
+  b.innerHTML=`${s.name}<span class="svb-tag">${s.mat>0?'mat $'+s.mat+' ':''}${s.wear>0?'wear $'+s.wear:''}</span>`;
+  b.onclick=()=>{
+    activeSvc=i;
+    document.querySelectorAll('.svb').forEach((x,j)=>x.classList.toggle('active',j===i));
+    const m=document.getElementById('sp-mat'),w=document.getElementById('sp-wear');
+    if(!m.dataset.manual)m.value=s.mat;
+    if(!w.dataset.manual)w.value=s.wear;
+    const h=document.getElementById('sp-hours');
+    if(s.base>0)h.value=Math.max(parseFloat(h.value),s.base);
+    spCalc();
+  };
+  sgrid.appendChild(b);
+});
+document.getElementById('sp-mat').addEventListener('input',function(){this.dataset.manual='1';spCalc()});
+document.getElementById('sp-wear').addEventListener('input',function(){this.dataset.manual='1';spCalc()});
+
+function spv(id){return parseFloat(document.getElementById(id).value)||0}
+function spCalc(){
+  const hrs=spv('sp-hours'),km=spv('sp-km'),fuel=spv('sp-fuel'),cons=spv('sp-cons');
+  const lab=spv('sp-labour'),mat=spv('sp-mat'),wear=spv('sp-wear'),park=spv('sp-park');
+  const ovhPct=spv('sp-overhead'),margPct=spv('sp-margin');
+  const gst=parseFloat(document.getElementById('sp-gst').value);
+  const cx=spv('sp-complexity');
+  const cxMult=[1,1.25,1.6][Math.round(cx)-1];
+
+  document.getElementById('sp-hours-out').textContent=hrs+' hr';
+  document.getElementById('sp-km-out').textContent=km+' km';
+  document.getElementById('sp-fuel-out').textContent=fuel+'¢';
+  document.getElementById('sp-cons-out').textContent=cons+' L';
+  document.getElementById('sp-overhead-out').textContent=ovhPct+'%';
+  document.getElementById('sp-margin-out').textContent=margPct+'%';
+  document.getElementById('sp-complexity-out').textContent=['Standard','Complex','Emergency'][Math.round(cx)-1];
+  document.getElementById('sp-gst-note').textContent=gst>1?'inc. GST (10%)':'excl. GST';
+
+  const tKm=km*2;
+  const fuelCost=+(tKm*(cons/100)*(fuel/100)).toFixed(2);
+  const travelHrs=+(tKm/60).toFixed(2);
+  const travelLabour=+(travelHrs*lab).toFixed(2);
+  const travelTotal=+(fuelCost+travelLabour+park).toFixed(2);
+  const labourCost=+(hrs*lab*cxMult).toFixed(2);
+  const ovhCost=+(labourCost*ovhPct/100).toFixed(2);
+  const utilsCost=+(wear+ovhCost).toFixed(2);
+  const costBase=+(labourCost+travelTotal+utilsCost+mat).toFixed(2);
+  const profitAmt=+(costBase*margPct/(100-margPct)).toFixed(2);
+  const subtotal=+(costBase+profitAmt).toFixed(2);
+  const total=+(subtotal*gst).toFixed(2);
+  const totalHrs=hrs+travelHrs;
+  const effRate=totalHrs>0?Math.round(total/totalHrs):0;
+  const actMargin=total>0?Math.round(profitAmt/total*100):0;
+
+  document.getElementById('sp-total').textContent='$'+total.toFixed(2);
+  document.getElementById('sp-effrate').textContent='$'+effRate+'/hr effective';
+  document.getElementById('sp-margin-lbl').textContent=actMargin+'%';
+  const bar=document.getElementById('sp-mbar');
+  bar.style.width=Math.min(actMargin,100)+'%';
+  bar.style.background=actMargin<15?'#E24B4A':actMargin<25?'#EF9F27':'#1D9E75';
+
+  document.getElementById('sp-breakdown').innerHTML=[
+    {l:'Labour',v:'$'+labourCost.toFixed(2),s:hrs+'hr × $'+lab+(cxMult>1?' × '+cxMult+'x':'')},
+    {l:'Travel',v:'$'+travelTotal.toFixed(2),s:tKm+'km round trip'},
+    {l:'Materials',v:'$'+mat.toFixed(2),s:'Estimated parts'},
+    {l:'Utilities & overhead',v:'$'+utilsCost.toFixed(2),s:'Wear + admin'},
+    {l:'Total cost',v:'$'+costBase.toFixed(2),s:'Before profit'},
+    {l:'Profit ('+margPct+'% target)',v:'$'+profitAmt.toFixed(2),s:'Net margin'}
+  ].map(c=>`<div class="bc"><div class="bc-l">${c.l}</div><div class="bc-v">${c.v}</div><div class="bc-s">${c.s}</div></div>`).join('');
+
+  const qel=document.getElementById('sp-qout');
+  if(qel.style.display!=='none')buildQText(total,labourCost,travelTotal,mat,utilsCost,profitAmt,hrs,km,gst);
+}
+
+function toggleQout(){
+  const el=document.getElementById('sp-qout');
+  if(el.style.display==='none'||!el.style.display){el.style.display='block';spCalc();}
+  else el.style.display='none';
+}
+
+function buildQText(total,labour,travel,mat,utils,profit,hrs,km,gst){
+  const svc=services[activeSvc].name;
+  const d=new Date().toLocaleDateString('en-AU');
+  document.getElementById('sp-qout').textContent=
+`PLUMBING QUOTE — ${d}
+Service: ${svc}
+─────────────────────────────
+Labour (${hrs} hr):      $${labour.toFixed(2)}
+Travel (${km*2} km):       $${travel.toFixed(2)}
+Materials (est.):    $${(+mat).toFixed(2)}
+Utilities & admin:   $${utils.toFixed(2)}
+─────────────────────────────
+TOTAL QUOTE:         $${total.toFixed(2)}
+
+${gst>1?'All prices include GST (10%).':'Prices exclude GST.'}
+Valid 30 days. Final price may vary based on site conditions.`;
+}
+
+function exportSmart(){
+  const el=document.getElementById('sp-qout');
+  const wasHidden=el.style.display==='none'||!el.style.display;
+  if(wasHidden){el.style.display='block';spCalc();}
+  const blob=new Blob([el.textContent],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='plumbpro-quote.txt';a.click();
+}
+
+/* ---- CATALOGUE ---- */
+let activeCat=null;
+function renderCatList(){
+  const cl=document.getElementById('cat-list');
+  cl.innerHTML=Object.keys(pricingData).map(cat=>`<div class="ci${activeCat===cat?' active':''}" onclick="selectCat('${cat}')"><i class="ti ti-${catIcon(cat)}" aria-hidden="true"></i>${cat}</div>`).join('');
+  if(activeCat)renderPriceItems(activeCat);
+}
+function catIcon(c){return{'General plumbing':'tool','Taps & fixtures':'droplet','Drainage':'wave-square','Hot water':'temperature','Pipes & leaks':'pipe','Gas':'flame'}[c]||'list'}
+function selectCat(cat){activeCat=cat;renderCatList()}
+function renderPriceItems(cat){
+  document.getElementById('active-cat-title').textContent=cat;
+  document.getElementById('price-items').innerHTML=pricingData[cat].map((item,i)=>`<div class="pr-row"><span class="pn">${item.name}</span><span class="pd">${item.duration}</span><span class="pa2">$${item.price.toFixed(2)}</span><button class="bp" style="padding:3px 7px;font-size:11px;margin-left:7px" onclick="addToQuote('${cat}',${i})"><i class="ti ti-plus" aria-hidden="true"></i></button></div>`).join('');
+}
+function addToQuote(cat,i){quoteItems.push({...pricingData[cat][i],cat});renderQuote()}
+function clearQuote(){quoteItems.length=0;renderQuote()}
+function renderQuote(){
+  const el=document.getElementById('quote-items'),tot=document.getElementById('quote-total'),tv=document.getElementById('quote-total-val');
+  if(!quoteItems.length){el.innerHTML='<div style="font-size:13px;color:var(--color-text-secondary);padding:6px 0">No items added yet.</div>';tot.style.display='none';return}
+  el.innerHTML=quoteItems.map((it,i)=>`<div class="ql"><span style="flex:1;color:var(--color-text-primary)">${it.name}</span><span style="color:var(--color-text-secondary);font-size:12px;margin-right:7px">${it.duration}</span><span style="font-weight:500;color:var(--blue);min-width:65px;text-align:right">$${it.price.toFixed(2)}</span><button onclick="quoteItems.splice(${i},1);renderQuote()" style="background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);margin-left:5px"><i class="ti ti-x" style="font-size:13px" aria-hidden="true"></i></button></div>`).join('');
+  const total=quoteItems.reduce((s,it)=>s+it.price,0);
+  tv.textContent='$'+total.toFixed(2);tot.style.display='flex';
+}
+function exportCatQuote(){
+  if(!quoteItems.length){alert('Add items first.');return}
+  const total=quoteItems.reduce((s,it)=>s+it.price,0);
+  const lines=quoteItems.map(it=>`• ${it.name} (${it.duration}) — $${it.price.toFixed(2)}`).join('\n');
+  const text=`PlumbPro Quote\nDate: ${new Date().toLocaleDateString('en-AU')}\n\n${lines}\n\nEstimated Total: $${total.toFixed(2)}\n\nNote: Prices are estimates and may vary.`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='catalogue-quote.txt';a.click();
+}
+
+/* ---- AI ---- */
+const SYS=`You are PlumbPro AI, an expert assistant for licensed plumbers and plumbing businesses in Australia. Help with technical plumbing questions, AS/NZS 3500 standards, job quoting, customer communication, and safety. Be concise, practical, and professional. Use metric units.`;
+let chatHistory=[];
+function addMsg(role,text,typing=false){
+  const msgs=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'user':'ai');
+  d.innerHTML=typing?`<div class="mb"><div style="display:flex;align-items:center;gap:4px;padding:2px 0"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`:`<div class="mb">${text.replace(/\n/g,'<br>')}</div><div class="mm">${role==='user'?'You':'PlumbPro AI'} · now</div>`;
+  if(typing)d.id='typing-ind';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+async function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';addMsg('user',text);chatHistory.push({role:'user',content:text});
+  const tEl=addMsg('ai','',true);
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:chatHistory})});
+    const data=await r.json();tEl.remove();
+    const reply=data.content?.map(b=>b.text||'').join('')||'Sorry, I had trouble responding.';
+    chatHistory.push({role:'assistant',content:reply});addMsg('ai',reply);
+  }catch(e){tEl.remove();addMsg('ai','Connection error. Please try again.')}
+}
+function sendQuick(t){document.getElementById('chat-input').value=t;sendChat();showPage('ai',document.querySelectorAll('.nt')[3])}
+
+document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+updateDash();
+addMsg('ai',"G'day! I'm PlumbPro AI — ask me anything about repairs, codes, quoting, or running your plumbing business.");
+spCalc();
+</script>
